@@ -1,0 +1,132 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600&display=swap");
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Work Sans", system-ui, sans-serif;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-rule: var(--rule);
+}
+
+:root {
+  --radius: 0.25rem;
+  /* Paper & Ink */
+  --paper: oklch(0.965 0.005 80);          /* #f5f3ee warm off-white */
+  --paper-soft: oklch(0.93 0.008 80);      /* #e8e4dd */
+  --ink: oklch(0.18 0.005 60);             /* #2d2d2d */
+  --ink-deep: oklch(0.08 0 0);             /* #0d0d0d */
+  --rule: oklch(0.18 0.005 60 / 0.15);
+
+  --background: var(--paper);
+  --foreground: var(--ink-deep);
+  --card: var(--paper);
+  --card-foreground: var(--ink-deep);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink-deep);
+  --primary: var(--ink-deep);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-soft);
+  --secondary-foreground: var(--ink-deep);
+  --muted: var(--paper-soft);
+  --muted-foreground: oklch(0.45 0.005 60);
+  --accent: var(--paper-soft);
+  --accent-foreground: var(--ink-deep);
+  --destructive: oklch(0.45 0.18 27);
+  --destructive-foreground: var(--paper);
+  --border: var(--rule);
+  --input: oklch(0.85 0.008 80);
+  --ring: var(--ink);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  html {
+    font-family: var(--font-body);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* Editorial number/year display */
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer utilities {
+  .display-hero {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+  }
+  .display-xl {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-weight: 500;
+  }
+  .rule-top { border-top: 1px solid var(--rule); }
+  .rule-bottom { border-bottom: 1px solid var(--rule); }
+  .photo-frame {
+    background: var(--paper-soft);
+    overflow: hidden;
+    position: relative;
+  }
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 700ms;
+  }
+  .photo-frame:hover img {
+    transform: scale(1.04);
+    filter: brightness(0.92);
+  }
+}
+
